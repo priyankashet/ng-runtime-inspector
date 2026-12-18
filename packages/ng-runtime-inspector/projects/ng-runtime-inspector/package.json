@@ -1,0 +1,18 @@
+{
+  "name": "ng-runtime-inspector",
+  "version": "0.3.0",
+  "description": "Local-first Angular runtime, performance and memory inspector for VS Code.",
+  "license": "MIT",
+  "peerDependencies": {
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "rxjs": "^7.8.1"
+  },
+  "dependencies": {
+    "tslib": "^2.5.0"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/public-api.ts"
+  }
+}

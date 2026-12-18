@@ -1,0 +1,9 @@
+{
+  "$schema": "../node_modules/@angular-devkit/schematics/collection-schema.json",
+  "schematics": {
+    "ng-add": {
+      "description": "Adds ng-runtime-inspector to an Angular application configuration.",
+      "factory": "./ng-add/index.cjs"
+    }
+  }
+}

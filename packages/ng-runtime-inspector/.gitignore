@@ -1,0 +1,8 @@
+node_modules/
+dist/
+out-tsc/
+.angular/
+coverage/
+*.vsix
+.DS_Store
+npm-debug.log*

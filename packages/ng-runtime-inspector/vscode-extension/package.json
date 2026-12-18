@@ -1,0 +1,47 @@
+{
+  "name": "ng-runtime-inspector-vscode",
+  "displayName": "ng-runtime-inspector",
+  "description": "Live Angular runtime, browser performance and memory dashboard inside VS Code.",
+  "version": "0.3.0",
+  "publisher": "your-publisher-id",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "activationEvents": [
+    "onCommand:ngRuntimeInspector.openDashboard"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ngRuntimeInspector.openDashboard",
+        "title": "ng-runtime-inspector: Open Dashboard"
+      }
+    ],
+    "configuration": {
+      "title": "ng-runtime-inspector",
+      "properties": {
+        "ngRuntimeInspector.endpoint": {
+          "type": "string",
+          "default": "ws://127.0.0.1:4317/telemetry",
+          "description": "Local telemetry collector WebSocket endpoint."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "package": "vsce package --out ng-runtime-inspector-0.3.0.vsix",
+    "prepackage": "node ../scripts/sync-dashboard.cjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.2.2"
+  }
+}

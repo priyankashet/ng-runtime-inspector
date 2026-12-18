@@ -1,0 +1,22 @@
+import { Component } from '@angular/core';
+
+@Component({
+  standalone: true,
+  selector: 'demo-diagnostics-page',
+  template: `
+    <header class="page-head"><div><div class="eyebrow">OBSERVABILITY CATALOG</div><h1>What the inspector can see</h1><p>A transparent map of the telemetry sources, where they run, and what each metric means.</p></div><span class="local-label">LOCAL-FIRST BY DEFAULT</span></header>
+    <section class="diagnostic-grid">
+      <article class="diag-card"><span class="diag-icon cyan">◈</span><div><h2>Angular application</h2><p>Application start, route changes, custom event labels, runtime exceptions and unhandled rejection events.</p><small>Source: Angular agent in the browser tab</small></div></article>
+      <article class="diag-card"><span class="diag-icon blue">↗</span><div><h2>HTTP and resources</h2><p>HTTP method, sanitized path, response status and duration; resource timing and transfer sizes where supported.</p><small>Source: optional HttpInterceptorFn and PerformanceObserver</small></div></article>
+      <article class="diag-card"><span class="diag-icon violet">▤</span><div><h2>Browser memory</h2><p>JavaScript heap used, allocated and limit when Chromium exposes performance.memory. Growth alert is heuristic only.</p><small>Source: browser performance API</small></div></article>
+      <article class="diag-card"><span class="diag-icon amber">▥</span><div><h2>System inventory</h2><p>Estimated app groups, process counts, top process CPU/RSS, browser-family process groups and Chrome process roles.</p><small>Source: local OS process list via Node</small></div></article>
+      <article class="diag-card"><span class="diag-icon green">⌁</span><div><h2>Network and disk</h2><p>Primary network interface byte rate, total counters, active connections and aggregate disk I/O operations.</p><small>Source: local OS counters · not per-app bandwidth</small></div></article>
+      <article class="diag-card"><span class="diag-icon red">⌘</span><div><h2>Developer tooling</h2><p>VS Code extension-host RSS, V8 heap and CPU sampling, plus the inspector collector's own process metrics.</p><small>Source: local Node processes</small></div></article>
+    </section>
+    <section class="callout"><h2>Understand the boundaries</h2><ul><li>Chrome process count is not the number of browser windows or tabs. Chromium uses separate renderer, GPU and utility processes.</li><li>System network throughput is machine/interface-wide. Chrome-only transfer bytes are best-effort and require an explicitly enabled CDP profile.</li><li>A heap-growth warning is not proof of a memory leak. Confirm suspected leaks with repeatable heap snapshots and retained-object comparison.</li><li>Process RSS is not the same thing as a process's JavaScript heap. The inspector does not inspect private heap objects of arbitrary applications.</li></ul></section>
+  `,
+  styles: [`
+    :host{display:block}.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}.eyebrow{color:#55dfcc;font-size:9px;letter-spacing:.18em;font-weight:800;margin-bottom:8px}h1{font-size:27px;letter-spacing:-.045em;margin:0} .page-head p{font-size:12px;color:#91a5bf;margin:8px 0 0}.local-label{padding:7px 9px;border:1px solid #45dec92c;border-radius:7px;color:#7de6d5;font-size:8px;letter-spacing:.12em}.diagnostic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.diag-card{display:flex;gap:13px;padding:17px;border:1px solid #ffffff13;border-radius:13px;background:linear-gradient(145deg,#14243a,#101d30)}.diag-icon{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;font-size:17px}.cyan{background:#52e0d11a;color:#52e0d1}.blue{background:#8caaff1a;color:#8caaff}.violet{background:#a991ff1a;color:#b19cff}.amber{background:#ffc4771a;color:#ffc477}.green{background:#70e5aa1a;color:#70e5aa}.red{background:#ff7e911a;color:#ff8da0}.diag-card h2{margin:0;font-size:12px}.diag-card p{margin:6px 0 10px;color:#91a5bf;font-size:10px;line-height:1.65}.diag-card small{color:#7088a3;font-size:9px}.callout{margin-top:14px;padding:18px;border-radius:13px;border:1px solid #ffc47726;background:#ffc47709}.callout h2{margin:0 0 9px;font-size:13px;color:#ffcf92}.callout ul{padding-left:18px;margin:0;color:#a9b8ca;font-size:10px;line-height:1.9}@media(max-width:760px){.diagnostic-grid{grid-template-columns:1fr}.page-head{align-items:flex-start;flex-direction:column}h1{font-size:23px}}
+  `],
+})
+export class DiagnosticsPage {}

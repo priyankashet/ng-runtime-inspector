@@ -1,0 +1,34 @@
+{
+  "name": "ng-runtime-inspector-workspace",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Local-first Angular runtime, browser performance, system process and memory inspector.",
+  "scripts": {
+    "ng": "ng",
+    "build": "ng build ng-runtime-inspector && node scripts/prepare-dist.cjs",
+    "watch": "ng build ng-runtime-inspector --watch",
+    "pack:package": "npm run build && npm pack ./dist/ng-runtime-inspector",
+    "extension:install-deps": "npm --prefix vscode-extension install",
+    "extension:package": "npm --prefix vscode-extension run package",
+    "inspector": "node cli/index.cjs start",
+    "sync:dashboard": "node scripts/sync-dashboard.cjs"
+  },
+  "dependencies": {
+    "@angular/common": "^22.3.4",
+    "@angular/compiler": "^22.3.4",
+    "@angular/core": "^22.3.4",
+    "@angular/forms": "^22.3.4",
+    "@angular/platform-browser": "^22.3.4",
+    "@angular/router": "^22.3.4",
+    "rxjs": "^7.8.1",
+    "tslib": "^2.5.0",
+    "systeminformation": "^6.0.2"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.4",
+    "typescript": "^6.0.3",
+    "ws": "^8.18.0"
+  }
+}

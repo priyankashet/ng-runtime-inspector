@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09111f">
+<title>ng-runtime-inspector · Runtime command center</title>
+<style>
+:root{color-scheme:dark;--bg:#080f1c;--sidebar:#0b1525;--surface:#101d2e;--surface2:#14243a;--surface3:#192c45;--line:#213650;--line-soft:rgba(140,166,197,.13);--text:#ecf3fc;--muted:#91a5bf;--muted2:#6e829c;--cyan:#45dec9;--blue:#8caaff;--violet:#a991ff;--green:#5de1a0;--amber:#ffc477;--red:#ff7e91;--shadow:0 18px 48px rgba(0,0,0,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}body{margin:0;background:radial-gradient(ellipse at 72% -12%,rgba(65,105,173,.18),transparent 37%),var(--bg);color:var(--text);font:13px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.002em}
+button,a{font:inherit}.app-shell{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:244px;background:linear-gradient(180deg,#0d192b 0%,#0a1423 100%);border-right:1px solid var(--line-soft);padding:23px 16px 18px;display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:12px;padding:2px 9px 28px}.brand-mark{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#59f0d5,#5b87fa 78%);display:grid;place-items:center;color:#071421;font-size:20px;font-weight:900;box-shadow:0 9px 28px rgba(69,222,201,.18)}.brand-name{font-weight:760;font-size:14px;letter-spacing:-.025em}.brand-caption{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:#7f95b1;margin-top:2px}.nav-label{padding:7px 11px 9px;color:#657a95;text-transform:uppercase;letter-spacing:.15em;font-size:9px;font-weight:750}.nav{display:grid;gap:4px}.nav a{display:flex;align-items:center;gap:11px;text-decoration:none;color:#91a5bf;padding:10px 11px;border:1px solid transparent;border-radius:10px;font-size:12px;transition:.18s ease}.nav a:hover{background:rgba(255,255,255,.035);color:var(--text)}.nav a.active{background:linear-gradient(90deg,rgba(69,222,201,.12),rgba(101,142,255,.08));border-color:rgba(69,222,201,.16);color:#e6fffa}.nav-icon{width:18px;text-align:center;color:#91a5bf;font-size:15px}.nav a.active .nav-icon{color:var(--cyan)}.sidebar-spacer{flex:1}.privacy-card{border:1px solid rgba(69,222,201,.16);background:linear-gradient(145deg,rgba(69,222,201,.08),rgba(76,112,181,.07));border-radius:13px;padding:13px;margin:10px 2px 13px}.privacy-head{display:flex;align-items:center;gap:7px;color:#bffcf0;font-weight:700;font-size:11px}.privacy-dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 0 4px rgba(93,225,160,.1)}.privacy-card p{margin:7px 0 0;color:#8299b5;font-size:10px;line-height:1.6}.sidebar-foot{padding:0 10px;color:#61748d;font-size:10px}.workspace{margin-left:244px;min-height:100vh}.topbar{height:67px;border-bottom:1px solid var(--line-soft);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,3vw,44px);background:rgba(9,17,30,.68);backdrop-filter:blur(16px);position:sticky;top:0;z-index:4}.crumb{color:#70859f;font-size:11px}.crumb strong{color:#d9e6f6;font-weight:650}.topbar-right{display:flex;align-items:center;gap:10px}.connection{display:flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid var(--line);border-radius:999px;color:#a9bad0;background:rgba(18,31,49,.8);font-size:10px}.dot{width:7px;height:7px;border-radius:50%;background:var(--amber)}.dot.live{background:var(--green);box-shadow:0 0 0 4px rgba(93,225,160,.11)}.local-tag{padding:5px 8px;border-radius:6px;background:rgba(69,222,201,.09);color:#79e9d9;border:1px solid rgba(69,222,201,.15);font-size:9px;font-weight:750;letter-spacing:.1em}.main{max-width:1600px;margin:0 auto;padding:31px clamp(20px,3vw,44px) 38px}.page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin-bottom:22px}.eyebrow{color:var(--cyan);text-transform:uppercase;font-size:9px;font-weight:800;letter-spacing:.18em;margin-bottom:7px}.page-title{font-size:27px;line-height:1.15;letter-spacing:-.045em;font-weight:770;margin:0}.page-subtitle{color:var(--muted);font-size:12px;margin:8px 0 0}.heading-meta{display:flex;align-items:center;gap:7px;color:#9ab0cb;font-size:10px;padding:8px 11px;border:1px solid var(--line);border-radius:9px;background:rgba(17,31,49,.65);white-space:nowrap}.heading-meta b{color:#dce9f8;font-weight:650}.metrics-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.metric-card{position:relative;overflow:hidden;padding:15px 16px 14px;min-width:0;border:1px solid var(--line-soft);border-radius:14px;background:linear-gradient(145deg,rgba(20,36,57,.96),rgba(14,26,43,.98));box-shadow:0 10px 30px rgba(0,0,0,.12)}.metric-card:after{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,var(--card-accent,var(--cyan)),transparent 70%);opacity:.75}.metric-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.metric-label{font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:#8298b4;font-weight:760}.metric-icon{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;color:var(--card-accent,var(--cyan));background:color-mix(in srgb,var(--card-accent,var(--cyan)) 11%,transparent);font-size:14px}.metric-value{font-size:25px;font-weight:760;letter-spacing:-.045em;margin:10px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}.metric-foot{color:#8196b0;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.section{margin-top:15px;scroll-margin-top:85px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:13px}.section-title{font-size:13px;font-weight:730;letter-spacing:-.01em}.section-note{font-size:10px;color:#8196b0}.panel{background:linear-gradient(145deg,rgba(17,30,48,.97),rgba(13,25,42,.98));border:1px solid var(--line-soft);border-radius:15px;padding:17px;min-width:0;box-shadow:var(--shadow)}.overview-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(320px,.9fr);gap:13px}.chart-card{min-height:294px}.chart{height:220px;width:100%;display:block}.chart-legend{display:flex;gap:18px;align-items:center;color:#8ea2bc;font-size:10px;margin-top:0}.legend-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px}.legend-cyan{background:var(--cyan)}.legend-blue{background:var(--blue)}.health-panel{display:flex;flex-direction:column}.health-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.health-kicker{color:#8298b3;font-size:10px}.health-chip{padding:4px 8px;border-radius:6px;background:rgba(93,225,160,.09);border:1px solid rgba(93,225,160,.15);color:#85e8b6;font-size:9px}.system-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.system-cell{padding:12px;background:rgba(7,16,29,.55);border:1px solid rgba(140,166,197,.1);border-radius:11px}.system-cell span{display:block;color:#8095af;font-size:10px}.system-cell strong{display:block;font-size:17px;margin-top:4px;letter-spacing:-.025em;font-variant-numeric:tabular-nums}.system-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:13px;color:#8297b0;font-size:10px}.system-footer strong{color:#d4e3f5;font-weight:650}.alert{border:1px solid rgba(255,196,119,.38);background:linear-gradient(90deg,rgba(95,59,25,.33),rgba(77,48,26,.15));color:#ffdda9;border-radius:11px;padding:11px 14px;margin:13px 0 0;font-size:11px;display:none}.alert.show{display:block}.two-col{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:13px}.process-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:13px}.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mini{background:rgba(7,16,29,.52);border:1px solid rgba(140,166,197,.1);border-radius:10px;padding:11px;min-width:0}.mini span{font-size:9px;color:#8298b3;display:block}.mini strong{font-size:17px;display:block;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}.table-wrap,.compact-table{width:100%;overflow:auto;max-height:340px;border:1px solid rgba(140,166,197,.1);border-radius:10px}.compact-table{max-height:260px}.compact-table table,table{width:100%;border-collapse:collapse;font-size:10px}th{text-align:left;color:#7f94af;font-size:9px;text-transform:uppercase;letter-spacing:.09em;font-weight:700;padding:10px 11px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#132239;z-index:1;white-space:nowrap}td{padding:10px 11px;border-bottom:1px solid rgba(140,166,197,.09);vertical-align:middle;color:#c3d1e3}tr:last-child td{border-bottom:0}tbody tr:hover{background:rgba(114,151,208,.055)}.event-name{font-weight:700;color:#dceaff}.event-data{color:#91a6c0;max-width:540px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.time{font-variant-numeric:tabular-nums;color:#8095af;white-space:nowrap}.empty{text-align:center;color:#758ba7;padding:24px 12px}.event-types{display:flex;flex-wrap:wrap;gap:7px;min-height:40px}.pill{background:rgba(90,126,177,.1);border:1px solid rgba(122,158,210,.17);border-radius:7px;padding:6px 8px;color:#b8cbe2;font-size:9px}.pill b{color:var(--cyan);margin-left:7px}.browser-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:2px 0 12px}.browser-summary .mini{padding:10px}.browser-summary .mini strong{font-size:16px}.browser-summary .mini span{font-size:9px}.network-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.network-value{background:rgba(7,16,29,.52);border:1px solid rgba(140,166,197,.1);border-radius:10px;padding:12px}.network-value span{font-size:9px;color:#8298b3}.network-value strong{font-size:17px;display:block;margin-top:4px;font-variant-numeric:tabular-nums}.network-caption{font-size:9px;color:#7890ad;margin-top:10px}.tag{font-size:9px;padding:4px 7px;border-radius:6px;background:rgba(69,222,201,.09);color:#7ce7d8;border:1px solid rgba(69,222,201,.13)}.foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#647993;font-size:9px;margin:17px 3px 0}.right{text-align:right}
+@media(max-width:1200px){.sidebar{width:210px}.workspace{margin-left:210px}.metrics-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.overview-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:980px){.sidebar{position:relative;width:auto;height:auto;inset:auto;padding:13px 18px;border-right:0;border-bottom:1px solid var(--line-soft)}.brand{padding:0 2px 10px}.nav-label,.privacy-card,.sidebar-foot{display:none}.nav{display:flex;overflow:auto;gap:5px}.nav a{white-space:nowrap;padding:8px 10px}.workspace{margin-left:0}.topbar{position:relative}.overview-grid,.process-grid,.two-col{grid-template-columns:1fr}.main{padding-top:24px}}
+@media(max-width:640px){.topbar{height:56px;padding:0 16px}.main{padding:21px 14px 28px}.page-heading{align-items:flex-start;flex-direction:column}.page-title{font-size:23px}.heading-meta{display:none}.metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metric-card{padding:12px}.metric-value{font-size:21px}.metric-foot{font-size:9px}.panel{padding:13px}.system-grid{gap:7px}.system-cell{padding:10px}.chart{height:190px}.browser-summary{grid-template-columns:repeat(3,minmax(0,1fr))}.browser-summary .mini{padding:8px}.browser-summary .mini strong{font-size:14px}.section-head{align-items:flex-start;flex-direction:column;gap:4px}.connection{font-size:9px}.local-tag{display:none}}
+</style>
+</head>
+<body>
+<div class="app-shell">
+ <aside class="sidebar">
+  <div class="brand"><div class="brand-mark">N</div><div><div class="brand-name">ng-runtime-inspector</div><div class="brand-caption">Developer observability</div></div></div>
+  <div class="nav-label">Monitor</div>
+  <nav class="nav" aria-label="Dashboard navigation">
+   <a href="#overview" data-nav class="active"><span class="nav-icon">◈</span>Overview</a>
+   <a href="#processes" data-nav><span class="nav-icon">▦</span>Applications & processes</a>
+   <a href="#browsers" data-nav><span class="nav-icon">◉</span>Browser footprint</a>
+   <a href="#network" data-nav><span class="nav-icon">⌁</span>Network & disk</a>
+   <a href="#activity" data-nav><span class="nav-icon">≋</span>Activity timeline</a>
+  </nav>
+  <div class="sidebar-spacer"></div>
+  <div class="privacy-card"><div class="privacy-head"><i class="privacy-dot"></i>Local-first telemetry</div><p>Metrics stay on this machine. No cloud account, source upload or credential capture.</p></div>
+  <div class="sidebar-foot">Angular runtime observability · v0.3</div>
+ </aside>
+ <div class="workspace">
+  <header class="topbar"><div class="crumb">Workspace / <strong>Runtime overview</strong></div><div class="topbar-right"><div class="connection"><span id="dot" class="dot"></span><span id="conn">Connecting to local collector…</span></div><span class="local-tag">LOCAL ONLY</span></div></header>
+  <main class="main" id="overview">
+   <header class="page-heading"><div><div class="eyebrow">Live observability workspace</div><h1 class="page-title">Runtime command center</h1><p class="page-subtitle">A clear view of your Angular app, browser footprint and machine health.</p></div><div class="heading-meta"><span>◉</span> Sampling <b>every 2 seconds</b></div></header>
+   <section class="metrics-grid" aria-label="Runtime metrics">
+    <article class="metric-card" style="--card-accent:var(--cyan)"><div class="metric-top"><div class="metric-label">Angular application</div><div class="metric-icon">◈</div></div><div class="metric-value" id="appStatus">Waiting</div><div class="metric-foot" id="appRoute">No application connected</div></article>
+    <article class="metric-card" style="--card-accent:var(--blue)"><div class="metric-top"><div class="metric-label">Browser JS heap</div><div class="metric-icon">▤</div></div><div class="metric-value" id="browserHeap">—</div><div class="metric-foot" id="browserHeapSub">Chromium heap API when available</div></article>
+    <article class="metric-card" style="--card-accent:var(--violet)"><div class="metric-top"><div class="metric-label">System memory used</div><div class="metric-icon">▥</div></div><div class="metric-value" id="systemMemory">—</div><div class="metric-foot" id="systemMemorySub">Machine-wide memory</div></article>
+    <article class="metric-card" style="--card-accent:var(--amber)"><div class="metric-top"><div class="metric-label">VS Code host memory</div><div class="metric-icon">⌘</div></div><div class="metric-value" id="hostMemory">—</div><div class="metric-foot" id="hostMemorySub">Available when extension is connected</div></article>
+    <article class="metric-card" style="--card-accent:var(--cyan)"><div class="metric-top"><div class="metric-label">HTTP requests</div><div class="metric-icon">↗</div></div><div class="metric-value" id="httpCount">0</div><div class="metric-foot" id="httpSub">Safe endpoint metadata only</div></article>
+    <article class="metric-card" style="--card-accent:var(--red)"><div class="metric-top"><div class="metric-label">Runtime errors</div><div class="metric-icon">!</div></div><div class="metric-value" id="errorCount">0</div><div class="metric-foot">Window errors and rejected promises</div></article>
+    <article class="metric-card" style="--card-accent:var(--amber)"><div class="metric-top"><div class="metric-label">Long tasks</div><div class="metric-icon">◷</div></div><div class="metric-value" id="longTaskCount">0</div><div class="metric-foot">Main-thread tasks above threshold</div></article>
+    <article class="metric-card" style="--card-accent:var(--green)"><div class="metric-top"><div class="metric-label">Events captured</div><div class="metric-icon">≋</div></div><div class="metric-value" id="eventCount">0</div><div class="metric-foot">Recent events retained in memory</div></article>
+   </section>
+   <div id="leakAlert" class="alert">⚠ Possible sustained browser heap growth detected. This is a heuristic trend, not proof of a memory leak. Compare repeatable heap snapshots to confirm.</div>
+
+   <section class="section overview-grid">
+    <article class="panel chart-card"><div class="section-head"><div><div class="section-title">Memory trend</div><div class="section-note">Recent samples · megabytes</div></div><span class="tag">LIVE TELEMETRY</span></div><canvas id="memoryChart" class="chart" height="220"></canvas><div class="chart-legend"><span><i class="legend-dot legend-cyan"></i>Angular browser heap</span><span><i class="legend-dot legend-blue"></i>VS Code extension host RSS</span></div></article>
+    <article class="panel health-panel"><div class="health-top"><div><div class="section-title">System health</div><div class="section-note">Machine snapshot and collector status</div></div><span class="health-chip">LOCAL MACHINE</span></div><div class="system-grid"><div class="system-cell"><span>CPU utilisation</span><strong id="cpuPercent">—</strong></div><div class="system-cell"><span>Logical CPU cores</span><strong id="cpuCount">—</strong></div><div class="system-cell"><span>1-min load average</span><strong id="loadAvg">—</strong></div><div class="system-cell"><span>Inspector process RSS</span><strong id="inspectorRss">—</strong></div><div class="system-cell"><span>Browser resources</span><strong id="resourceCount">—</strong></div><div class="system-cell"><span>Operating system</span><strong id="platform">—</strong></div></div><div class="system-footer"><span>Collector process telemetry</span><strong>In-memory · local-only</strong></div></article>
+   </section>
+
+   <section class="section process-grid" id="processes">
+    <article class="panel"><div class="section-head"><div><div class="section-title">Application inventory</div><div class="section-note">Estimated executable groups, not visible desktop windows</div></div><span class="tag">SYSTEM PROCESSES</span></div><div class="split" style="margin-bottom:10px"><div class="mini"><span>Estimated app groups</span><strong id="appGroupCount">—</strong></div><div class="mini"><span>Total system processes</span><strong id="totalProcessCount">—</strong></div></div><div class="compact-table"><table><thead><tr><th>Application</th><th>Processes</th><th>CPU</th><th>Memory</th></tr></thead><tbody id="appRows"><tr><td colspan="4" class="empty">Waiting for process telemetry…</td></tr></tbody></table></div></article>
+    <article class="panel" id="browsers"><div class="section-head"><div><div class="section-title">Browser footprint</div><div class="section-note">Browser process groups, not window counts</div></div><span class="tag">BROWSER PROCESSES</span></div><div class="browser-summary"><div class="mini"><span>Chrome instances</span><strong id="chromeBrowserCount">—</strong></div><div class="mini"><span>Chrome processes</span><strong id="chromeProcessCount">—</strong></div><div class="mini"><span>Chrome memory</span><strong id="chromeMemory">—</strong></div></div><div class="mini" style="margin-bottom:9px"><span>Chrome pages · optional DevTools connection</span><strong id="chromePageCount">Not connected</strong></div><div class="mini" style="margin-bottom:9px"><span>Observed Chrome transfer · best effort</span><strong id="chromeTransfer">—</strong><span id="chromeRequests" class="section-note">No CDP session</span></div><div class="compact-table" style="margin-bottom:9px"><table><thead><tr><th>Browser</th><th>Main</th><th>Processes</th><th>CPU</th><th>Memory</th></tr></thead><tbody id="browserRows"><tr><td colspan="5" class="empty">Waiting for browsers…</td></tr></tbody></table></div><div class="compact-table"><table><thead><tr><th>Chrome process role</th><th>Count</th><th>CPU</th><th>Memory</th></tr></thead><tbody id="chromeRows"><tr><td colspan="4" class="empty">Waiting for Chrome…</td></tr></tbody></table></div></article>
+   </section>
+
+   <section class="section two-col" id="network">
+    <article class="panel"><div class="section-head"><div><div class="section-title">Network activity</div><div class="section-note" id="networkInterface">Waiting for network interface…</div></div><span class="tag">SYSTEM-WIDE</span></div><div class="network-values"><div class="network-value"><span>Download rate</span><strong id="networkDownload">—</strong></div><div class="network-value"><span>Upload rate</span><strong id="networkUpload">—</strong></div><div class="network-value"><span>Total received</span><strong id="networkReceivedTotal">—</strong></div><div class="network-value"><span>Total sent</span><strong id="networkSentTotal">—</strong></div></div><div class="split" style="margin-top:9px"><div class="mini"><span>Active connections</span><strong id="networkConnections">—</strong></div><div class="mini"><span>Chrome connections</span><strong id="chromeConnections">—</strong></div></div><div class="network-caption">Interface traffic belongs to the whole machine. Chrome-only transfer is available only through the opt-in DevTools session.</div></article>
+    <article class="panel"><div class="section-head"><div><div class="section-title">Disk activity</div><div class="section-note">System-wide I/O operations per second</div></div><span class="tag">STORAGE</span></div><div class="network-values"><div class="network-value"><span>Read operations / sec</span><strong id="diskReadOps">—</strong></div><div class="network-value"><span>Write operations / sec</span><strong id="diskWriteOps">—</strong></div></div><div class="network-caption">Counters vary by operating system and device driver.</div></article>
+   </section>
+
+   <section class="section panel"><div class="section-head"><div><div class="section-title">Top processes by memory</div><div class="section-note">Resident memory footprint · process names only</div></div><span class="tag">PROCESS DETAIL</span></div><div class="table-wrap"><table><thead><tr><th>Process</th><th>PID</th><th>Browser role</th><th>CPU</th><th>Resident memory</th></tr></thead><tbody id="processRows"><tr><td colspan="5" class="empty">Waiting for process telemetry…</td></tr></tbody></table></div></section>
+
+   <section class="section two-col" id="activity">
+    <article class="panel"><div class="section-head"><div><div class="section-title">Runtime event vocabulary</div><div class="section-note">Most frequent observed event labels</div></div><span class="tag">EVENT CATALOGUE</span></div><div id="eventTypes" class="event-types"><span class="section-note">Waiting for telemetry…</span></div></article>
+    <article class="panel"><div class="section-head"><div><div class="section-title">Activity stream</div><div class="section-note">Recent runtime event count</div></div><span class="tag">LIVE</span></div><div class="mini"><span>Streaming mode</span><strong>Live events</strong></div><div class="network-caption">Sensitive request bodies, headers, tokens and typed text are not collected.</div></article>
+   </section>
+   <section class="section panel"><div class="section-head"><div><div class="section-title">Live activity timeline</div><div class="section-note">Timestamped application and system events with safe metadata</div></div><span class="tag">RECENT EVENTS</span></div><div class="table-wrap" id="activityTable"><table><thead><tr><th>Time</th><th>Event</th><th>Details</th></tr></thead><tbody id="events"><tr><td colspan="3" class="empty">Waiting for Angular app telemetry…</td></tr></tbody></table></div></section>
+   <footer class="foot"><span>Telemetry remains on this machine · Stop the collector with Ctrl+C.</span><span>Heap growth is a warning signal, not a leak diagnosis.</span></footer>
+  </main>
+ </div>
+</div>
+<script>
+(() => {
+ const port = location.port || '4317';
+ const wsUrl = `ws://127.0.0.1:${port}/telemetry`;
+ const state = { events: [], heap: [], host: [], counts: new Map(), latest: {} };
+ const $ = (id) => document.getElementById(id);
+ const mb = (bytes) => Number.isFinite(bytes) ? `${(bytes / 1048576).toFixed(1)} MB` : '—';
+ const set = (id, value) => { $(id).textContent = value; };
+ function onEvent(event) {
+   if (!event || !event.name) return;
+   state.events.push(event); if (state.events.length > 600) state.events.shift();
+   state.counts.set(event.name, (state.counts.get(event.name) || 0) + 1);
+   const d = event.data || {}; state.latest[event.name] = d;
+   if (event.name === 'app.started') { set('appStatus', 'Connected'); set('appRoute', d.path || ''); }
+   if (event.name === 'navigation') set('appRoute', d.to || '');
+   if (event.name === 'browser.metrics') {
+     if (Number.isFinite(d.heapUsedBytes)) { set('browserHeap', mb(d.heapUsedBytes)); set('browserHeapSub', `${mb(d.heapTotalBytes)} allocated · ${d.path || ''}`); state.heap.push(d.heapUsedBytes / 1048576); if (state.heap.length > 40) state.heap.shift(); }
+     else set('browserHeapSub', 'Browser does not expose performance.memory');
+     set('resourceCount', d.resourceCount ?? '—');
+   }
+   if (event.name === 'system.metrics') { set('systemMemory', mb(d.usedMemoryBytes)); set('systemMemorySub', `${mb(d.totalMemoryBytes)} total · ${mb(d.freeMemoryBytes)} free · ${d.totalMemoryBytes ? (100*d.usedMemoryBytes/d.totalMemoryBytes).toFixed(1)+'%' : '—'} used`); set('cpuCount', d.cpuCount ?? '—'); set('cpuPercent', Number.isFinite(d.cpuPercent) ? d.cpuPercent.toFixed(1) + '%' : '—'); set('loadAvg', Number.isFinite(d.load1m) ? d.load1m.toFixed(2) : '—'); set('platform', d.platform || '—'); }
+   if (event.name === 'system.processes') onProcesses(d);
+   if (event.name === 'system.network') { set('networkInterface',`${d.interface||'—'} · ${d.operstate||'unknown'}`); set('networkDownload',formatRate(d.receivedBytesPerSec)); set('networkUpload',formatRate(d.sentBytesPerSec)); set('networkReceivedTotal',formatBytes(d.receivedTotalBytes)); set('networkSentTotal',formatBytes(d.sentTotalBytes)); set('networkConnections',d.activeConnectionCount??'—'); if(Number.isFinite(d.chromeActiveConnectionCount))set('chromeConnections',d.chromeActiveConnectionCount); if(Number.isFinite(d.chromeObservedTransferBytes))set('chromeTransfer',formatBytes(d.chromeObservedTransferBytes)); if(Number.isFinite(d.chromeObservedRequests))set('chromeRequests',`${d.chromeObservedRequests} observed requests since collector attached`); }
+   if (event.name === 'system.disk') { set('diskReadOps',Number.isFinite(d.readOpsPerSec)?d.readOpsPerSec.toFixed(1):'—'); set('diskWriteOps',Number.isFinite(d.writeOpsPerSec)?d.writeOpsPerSec.toFixed(1):'—'); }
+   if (event.name === 'vscode.host.metrics') { set('hostMemory', mb(d.rssBytes)); set('hostMemorySub', `Heap ${mb(d.heapUsedBytes)} · CPU ${d.cpuPercent ?? '—'}%`); if (Number.isFinite(d.rssBytes)) { state.host.push(d.rssBytes / 1048576); if (state.host.length > 40) state.host.shift(); } }
+   if (event.name === 'inspector.process.metrics') set('inspectorRss', mb(d.rssBytes));
+   if (event.name === 'http.request') { const n = state.events.filter(e => e.name === 'http.request').length; set('httpCount', n); }
+   if (event.name === 'runtime.error' || event.name === 'runtime.unhandled-rejection') set('errorCount', state.events.filter(e => e.name === 'runtime.error' || e.name === 'runtime.unhandled-rejection').length);
+   if (event.name === 'performance.longtask') set('longTaskCount', state.events.filter(e => e.name === 'performance.longtask').length);
+   if (event.name === 'memory.possible-growth') $('leakAlert').classList.add('show');
+   set('eventCount', state.events.length);
+   renderEvents(); renderTypes(); drawChart();
+ }
+ function formatBytes(bytes){if(!Number.isFinite(bytes))return '—';const units=['B','KB','MB','GB','TB'];let value=bytes,index=0;while(value>=1024&&index<units.length-1){value/=1024;index++;}return `${value.toFixed(index===0?0:1)} ${units[index]}`;}
+ function formatRate(bytes){return Number.isFinite(bytes)?`${formatBytes(bytes)}/s`:'—';}
+ function renderTable(id,rows,columns,empty){const body=$(id);if(!body)return;body.innerHTML=(rows||[]).map(row=>'<tr>'+columns.map(col=>'<td>'+escapeHtml(col(row))+'</td>').join('')+'</tr>').join('')||`<tr><td colspan="${columns.length}" class="empty">${escapeHtml(empty)}</td></tr>`;}
+ function onProcesses(d){set('appGroupCount',d.appGroupCount??'—');set('totalProcessCount',d.totalProcessCount??'—');set('chromeBrowserCount',d.chromeBrowserInstances??0);set('chromeProcessCount',d.chromeProcessCount??0);set('chromeMemory',formatBytes(d.chromeMemoryBytes));set('chromeConnections',d.chromeActiveConnections??'—');set('chromePageCount',d.chromeDebugAvailable?`${d.chromePageCount} pages via CDP`:'Not connected · optional');
+  renderTable('appRows',d.appGroups,[r=>r.name,r=>r.processCount,r=>`${Number(r.cpuPercent||0).toFixed(1)}%`,r=>formatBytes(r.memoryBytes)],'No application groups detected');
+  renderTable('browserRows',d.browserGroups,[r=>r.name,r=>r.browserInstances,r=>r.processCount,r=>`${Number(r.cpuPercent||0).toFixed(1)}%`,r=>formatBytes(r.memoryBytes)],'No browser processes detected');
+  renderTable('chromeRows',d.chromeBreakdown,[r=>r.role,r=>r.processCount,r=>`${Number(r.cpuPercent||0).toFixed(1)}%`,r=>formatBytes(r.memoryBytes)],'Chrome is not running');
+  set('chromeTransfer',formatBytes(d.chromeObservedTransferBytes)); set('chromeRequests',`${d.chromeObservedRequests||0} observed requests since collector attached`);
+  renderTable('processRows',d.topProcesses,[r=>r.name,r=>r.pid,r=>r.browserRole||'—',r=>`${Number(r.cpuPercent||0).toFixed(1)}%`,r=>formatBytes(r.memoryBytes)],'No process information available');
+ }
+ function renderEvents() {
+   const rows = state.events.slice(-80).reverse();
+   $('events').innerHTML = rows.map(e => {
+     const time = new Date(e.timestamp).toLocaleTimeString();
+     const details = Object.entries(e.data || {}).map(([k,v]) => `${k}: ${typeof v === 'object' ? JSON.stringify(v) : String(v)}`).join(' · ');
+     return `<tr><td class="time">${escapeHtml(time)}</td><td class="event-name">${escapeHtml(e.name)}</td><td class="event-data" title="${escapeHtml(details)}">${escapeHtml(details || '—')}</td></tr>`;
+   }).join('') || '<tr><td colspan="3" class="empty">Waiting for Angular app telemetry…</td></tr>';
+ }
+ function renderTypes() {
+   const entries = [...state.counts.entries()].sort((a,b) => b[1]-a[1]).slice(0,16);
+   $('eventTypes').innerHTML = entries.map(([name,count]) => `<span class="pill">${escapeHtml(name)}<b>${count}</b></span>`).join('') || '<span class="sub">Waiting for telemetry…</span>';
+ }
+ function escapeHtml(value) { return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+ function drawChart() {
+   const canvas = $('memoryChart'); const rect = canvas.getBoundingClientRect(); const scale = window.devicePixelRatio || 1;
+   canvas.width = Math.max(300, Math.floor(rect.width * scale)); canvas.height = Math.floor(220 * scale);
+   const ctx = canvas.getContext('2d'); ctx.scale(scale, scale);
+   const w = canvas.width / scale, h = 220, left = 42, right = 12, top = 12, bottom = 27;
+   ctx.clearRect(0,0,w,h); ctx.font = '10px Segoe UI, sans-serif'; ctx.fillStyle = '#91a2bb'; ctx.strokeStyle = '#263650'; ctx.lineWidth = 1;
+   const all = [...state.heap, ...state.host].filter(Number.isFinite); const max = Math.max(20, ...all) * 1.15;
+   for (let i=0;i<=4;i++) { const y = top + (h-top-bottom)*i/4; ctx.beginPath(); ctx.moveTo(left,y); ctx.lineTo(w-right,y); ctx.stroke(); ctx.fillText(`${Math.round(max*(1-i/4))}`, 5, y+3); }
+   const draw = (values,color) => { if (values.length < 2) return; ctx.beginPath(); values.forEach((v,i) => { const x=left+(w-left-right)*i/Math.max(1,values.length-1); const y=top+(h-top-bottom)*(1-v/max); if(i===0)ctx.moveTo(x,y); else ctx.lineTo(x,y); }); ctx.strokeStyle=color; ctx.lineWidth=2; ctx.stroke(); };
+   draw(state.heap,'#52d6cf'); draw(state.host,'#7aa7ff');
+   if (!state.heap.length && !state.host.length) { ctx.fillStyle='#91a2bb'; ctx.fillText('Waiting for memory samples…', left+12, h/2); }
+ }
+ function receiveMessage(data) {
+   if (!data) return;
+   if (data.kind === 'connection') {
+     $('dot').classList.toggle('live', !!data.connected);
+     set('conn', data.connected ? 'Collector connected' : 'Collector offline');
+   } else if (data.kind === 'snapshot') {
+     (data.events || []).forEach(onEvent);
+   } else if (data.kind === 'event' && data.event) {
+     onEvent(data.event);
+   }
+ }
+ function connect() {
+   // In VS Code, the extension host forwards collector messages through the webview bridge.
+   if (typeof acquireVsCodeApi === 'function') {
+     const vscode = acquireVsCodeApi();
+     window.addEventListener('message', (message) => receiveMessage(message.data));
+     vscode.postMessage({ command: 'ready' });
+     return;
+   }
+   const ws = new WebSocket(wsUrl);
+   ws.onopen = () => { $('dot').classList.add('live'); set('conn','Collector connected'); };
+   ws.onmessage = (message) => { try { receiveMessage(JSON.parse(message.data)); } catch {} };
+   ws.onclose = () => { $('dot').classList.remove('live'); set('conn','Reconnecting…'); setTimeout(connect,1500); };
+   ws.onerror = () => ws.close();
+ }
+ // Sidebar links are real in-page navigation and keep the dashboard useful on smaller screens.
+ document.querySelectorAll('[data-nav]').forEach((link) => link.addEventListener('click', () => {
+   document.querySelectorAll('[data-nav]').forEach((item) => item.classList.remove('active'));
+   link.classList.add('active');
+ }));
+ window.addEventListener('resize',drawChart); connect();
+})();
+</script>
+</body>
+</html>
